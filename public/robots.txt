@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://devkauan.site/sitemap.xml
+Sitemap: https://silvasoftware.site/sitemap.xml

@@ -2,7 +2,7 @@ export const CONTACT_INFO = {
   brandName: "Silva Software",
   ownerName: "Kauan Silva",
   roleTitle: "Desenvolvedor Full Stack",
-  domain: "https://devkauan.site",
+  domain: "https://silvasoftware.site",
   email: "silvakwan7@gmail.com",
   whatsappNumber: "5561996291203",
   whatsappDisplay: "(61) 99629-1203",

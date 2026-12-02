@@ -13,7 +13,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-black)] py-12 text-sm text-[var(--color-gray)]">
+    <footer className="bg-[var(--color-black)] py-14 text-sm text-[var(--color-gray)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
@@ -33,12 +33,12 @@ export function Footer() {
                 <p className="font-display text-base font-bold text-[var(--color-white)]">
                   SILVA <span className="text-[var(--color-yellow)]">SOFTWARE</span>
                 </p>
-                <p className="font-mono text-xs text-[var(--color-gray)]">
-                  {CONTACT_INFO.ownerName} • {CONTACT_INFO.roleTitle}
+                <p className="text-sm text-[var(--color-gray)]">
+                  {CONTACT_INFO.ownerName} · {CONTACT_INFO.roleTitle}
                 </p>
               </div>
             </a>
-            <p className="mt-4 max-w-sm leading-relaxed text-[var(--color-gray)]">
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-[var(--color-gray)]">
               Desenvolvimento de aplicativos, sistemas empresariais, aplicações web e APIs sob
               medida.
             </p>
@@ -46,15 +46,13 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="md:col-span-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-white)]">
-              Navegação
-            </p>
+            <p className="font-display text-sm font-bold text-[var(--color-white)]">Navegação</p>
             <ul className="mt-4 space-y-2.5">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="transition-colors hover:text-[var(--color-yellow)]"
+                    className="transition-colors duration-150 hover:text-[var(--color-yellow)]"
                   >
                     {link.label}
                   </a>
@@ -65,14 +63,14 @@ export function Footer() {
 
           {/* Verified Contacts */}
           <div className="md:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-white)]">
+            <p className="font-display text-sm font-bold text-[var(--color-white)]">
               Contato & Redes
             </p>
             <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--color-yellow)]"
+                  className="inline-flex items-center gap-2.5 transition-colors duration-150 hover:text-[var(--color-yellow)]"
                 >
                   <Mail className="h-4 w-4 text-[var(--color-yellow)]" aria-hidden="true" />
                   <span>{CONTACT_INFO.email}</span>
@@ -83,7 +81,7 @@ export function Footer() {
                   href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--color-yellow)]"
+                  className="inline-flex items-center gap-2.5 transition-colors duration-150 hover:text-[var(--color-yellow)]"
                 >
                   <MessageSquare
                     className="h-4 w-4 text-[var(--color-yellow)]"
@@ -97,7 +95,7 @@ export function Footer() {
                   href={CONTACT_INFO.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--color-yellow)]"
+                  className="inline-flex items-center gap-2.5 transition-colors duration-150 hover:text-[var(--color-yellow)]"
                 >
                   <Linkedin className="h-4 w-4 text-[var(--color-yellow)]" aria-hidden="true" />
                   <span>LinkedIn (/in/silva-kauan)</span>
@@ -108,7 +106,7 @@ export function Footer() {
                   href={CONTACT_INFO.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--color-yellow)]"
+                  className="inline-flex items-center gap-2.5 transition-colors duration-150 hover:text-[var(--color-yellow)]"
                 >
                   <Github className="h-4 w-4 text-[var(--color-yellow)]" aria-hidden="true" />
                   <span>GitHub (@silvakwan1)</span>
@@ -118,9 +116,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--color-graphite)] pt-6 text-xs text-[var(--color-gray)] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--color-graphite)] pt-6 text-sm text-[var(--color-gray)] sm:flex-row sm:items-center">
           <p>© 2026 Silva Software — Kauan Silva. Todos os direitos reservados.</p>
-          <p className="font-mono text-[var(--color-gray)]">devkauan.site</p>
+          <p className="text-[var(--color-gray)]">silvasoftware.site</p>
         </div>
       </div>
     </footer>

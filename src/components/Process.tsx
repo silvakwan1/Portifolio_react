@@ -13,16 +13,11 @@ export function Process() {
       className="border-b border-[var(--color-graphite)] bg-[#101014] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--color-yellow)]">
-              PROCESSO DE DESENVOLVIMENTO
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--color-white)] sm:text-4xl">
-              DA IDEIA À <span className="text-[var(--color-yellow)]">SOLUÇÃO.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[var(--color-gray)]">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="max-w-2xl font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-white)] sm:text-4xl">
+            Da ideia à <span className="text-[var(--color-yellow)]">solução.</span>
+          </h2>
+          <p className="max-w-md text-base leading-relaxed text-[var(--color-gray)]">
             Etapas claras e previsíveis para você acompanhar cada avanço do projeto sem surpresas.
           </p>
         </div>
@@ -31,13 +26,13 @@ export function Process() {
         <div className="mt-10 hidden lg:block">
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-[var(--color-graphite)]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[var(--color-yellow-dark)] to-[var(--color-yellow)] transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-[var(--color-yellow-dark)] to-[var(--color-yellow)] transition-[width] duration-300 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
         </div>
 
-        {/* 4 Steps Grid */}
+        {/* 4 Interactive Steps */}
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step, index) => {
             const isActive = index <= activeIndex;
@@ -46,7 +41,7 @@ export function Process() {
             return (
               <article
                 key={step.number}
-                className={`group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-all ${
+                className={`group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-[border-color,background-color,box-shadow] duration-200 ease-out ${
                   isSelected
                     ? "border-[var(--color-yellow)] bg-[#16161B] shadow-lg shadow-banana-yellow/[0.05]"
                     : isActive
@@ -57,7 +52,7 @@ export function Process() {
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg font-mono text-sm font-bold transition-colors ${
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold tabular-nums transition-colors duration-150 ${
                         isActive
                           ? "bg-[var(--color-yellow)] text-[var(--color-black)]"
                           : "bg-[var(--color-graphite)] text-[var(--color-white)] group-hover:bg-banana-yellow/20 group-hover:text-[var(--color-yellow)]"
@@ -67,7 +62,7 @@ export function Process() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      className={`h-2.5 w-2.5 rounded-full transition-colors duration-150 ${
                         isSelected
                           ? "bg-[var(--color-yellow)]"
                           : isActive
@@ -77,23 +72,23 @@ export function Process() {
                     />
                   </div>
 
-                  <h3 className="mt-5 font-display text-lg font-bold text-[var(--color-white)]">
+                  <h3 className="mt-5 font-display text-xl font-bold text-[var(--color-white)]">
                     <button
                       type="button"
                       onClick={() => setActiveIndex(index)}
                       aria-pressed={isSelected}
                       className="cursor-pointer rounded-md text-left after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                     >
-                      <span>{step.label}</span>
+                      <span>{step.title}</span>
                     </button>
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-gray)]">
+                  <p className="mt-2.5 text-base leading-relaxed text-[var(--color-gray)]">
                     {step.description}
                   </p>
                 </div>
 
                 <div className="mt-5 border-t border-[var(--color-graphite)] pt-3.5">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-yellow)]">
+                  <span className="text-sm font-medium text-[var(--color-yellow)]">
                     {step.deliverable}
                   </span>
                 </div>

@@ -1,242 +1,229 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import {
-  ArrowRight,
-  MessageSquare,
-  Layers,
-  Server,
-  Database,
-  Terminal,
-  ShieldCheck,
-} from "lucide-react";
-import { CONTACT_INFO } from "@/data/contact";
+  IconApiCore,
+  IconDataCloud,
+  IconInterface,
+  IconShieldBlueprint,
+} from "@/components/icons/BrandIcons";
+
+interface ArchitectureLayer {
+  id: string;
+  label: string;
+  title: string;
+  stack: string;
+  summary: string;
+  endpoint: string;
+  output: string;
+  icon: typeof IconInterface;
+}
+
+const LAYERS: ArchitectureLayer[] = [
+  {
+    id: "interface",
+    label: "Interface & Produto",
+    title: "Experiência web e mobile responsiva",
+    stack: "React · Next.js · React Native · Expo",
+    summary:
+      "Telas rápidas, acessíveis e desenhadas para o fluxo real de quem opera o sistema todos os dias.",
+    endpoint: "UI / Client Layer",
+    output: "Renderização híbrida, tipagem estática e foco em conversão.",
+    icon: IconInterface,
+  },
+  {
+    id: "api",
+    label: "Núcleo & APIs",
+    title: "Regras de negócio e integrações REST",
+    stack: "Node.js · Fastify · PHP · Laravel · Python",
+    summary:
+      "Back-end estruturado para conectar aplicativos, painéis administrativos e serviços externos com segurança.",
+    endpoint: "POST /api/v1/operacao",
+    output: "Validação rigorosa, autenticação segura e respostas previsíveis.",
+    icon: IconApiCore,
+  },
+  {
+    id: "data",
+    label: "Dados & Cloud",
+    title: "Persistência relacional e isolamento",
+    stack: "PostgreSQL · Prisma · Supabase · Firebase",
+    summary:
+      "Modelagem de dados consistente, controle de permissões por usuário e infraestrutura pronta para escalar.",
+    endpoint: "PostgreSQL + Row Level Security",
+    output: "Integridade transacional, backups e baixa latência.",
+    icon: IconDataCloud,
+  },
+];
 
 export function Hero() {
+  const [activeId, setActiveId] = useState<string>(LAYERS[0].id);
+  const activeLayer = LAYERS.find((layer) => layer.id === activeId) ?? LAYERS[0];
+  const ActiveIcon = activeLayer.icon;
+
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden border-b border-[var(--color-graphite)] bg-[var(--color-black)] bg-tech-grid"
+      className="relative overflow-hidden border-b border-[var(--color-graphite)] bg-[var(--color-black)] bg-tech-grid pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* Subtle architectural radial glow */}
+      {/* Subtle architectural radial glow bleeding from top edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-banana-yellow/[0.08] blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[32rem] w-[48rem] -translate-x-1/2 rounded-full bg-banana-yellow/[0.07] blur-3xl"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Copy Column */}
-        <div className="min-w-0 lg:col-span-6">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-banana-yellow/45 bg-banana-graphite/80 px-4 py-1.5">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[var(--color-yellow)]"
-            />
-            <span className="font-mono text-xs font-semibold tracking-widest text-[var(--color-yellow)]">
-              DESENVOLVEDOR FULL STACK
-            </span>
-          </div>
-
-          <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-[var(--color-white)] sm:text-5xl lg:text-[3.25rem]">
-            TRANSFORMO IDEIAS EM{" "}
-            <span className="text-[var(--color-yellow)]">SOLUÇÕES DIGITAIS.</span>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Monumental Full-Width Hero Copy */}
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.25rem)] font-bold leading-[0.96] tracking-[-0.035em] text-[var(--color-white)]">
+            Transformo ideias em{" "}
+            <span className="text-[var(--color-yellow)]">soluções digitais.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-gray)] sm:text-lg">
-            Aplicativos móveis, sistemas empresariais, plataformas web, APIs e consultorias sob
-            medida para empresas e empreendedores que precisam de software confiável, rápido e
-            alinhado ao próprio negócio.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--color-gray)] sm:text-lg">
+            Aplicativos móveis, sistemas empresariais, plataformas web e APIs sob medida para
+            empresas que precisam de software confiável e rápido.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-8 flex justify-center">
             <a
               href="#contato"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-yellow)] px-6 py-3.5 text-sm font-bold text-[var(--color-black)] shadow-lg shadow-banana-yellow/10 transition-colors hover:bg-[var(--color-yellow-dark)]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[var(--color-yellow)] px-7 py-4 text-base font-bold text-[var(--color-black)] shadow-lg shadow-banana-yellow/10 transition-[background-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--color-yellow-dark)]"
             >
-              Solicitar Orçamento
+              Solicitar orçamento
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-
-            <a
-              href={CONTACT_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-6 py-3.5 text-sm font-semibold text-[var(--color-white)] transition-colors hover:border-[var(--color-yellow)] hover:text-[var(--color-yellow)]"
-            >
-              <MessageSquare className="h-4 w-4 text-[var(--color-yellow)]" aria-hidden="true" />
-              Falar no WhatsApp
-            </a>
-
-            <a
-              href="#projetos"
-              className="inline-flex items-center justify-center px-3 py-2 text-sm font-semibold text-[var(--color-gray)] underline-offset-4 transition-colors hover:text-[var(--color-yellow)] hover:underline"
-            >
-              Explorar Projetos
-            </a>
           </div>
-
-          {/* Grounded technical pillars (no fabricated metrics) */}
-          <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--color-graphite)] pt-6 sm:grid-cols-3">
-            <div>
-              <dt className="font-mono text-xs uppercase tracking-wider text-[var(--color-gray)]">
-                Atuação
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[var(--color-white)]">
-                Sistemas, Apps & Consultorias
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs uppercase tracking-wider text-[var(--color-gray)]">
-                Formação
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[var(--color-white)]">
-                ADS pela UDF
-              </dd>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="font-mono text-xs uppercase tracking-wider text-[var(--color-gray)]">
-                Marca
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[var(--color-yellow)]">
-                Silva Software
-              </dd>
-            </div>
-          </dl>
         </div>
 
-        {/* Technological Composition Column (STRICTLY NO people/avatars/robots) */}
-        <div className="min-w-0 lg:col-span-6" aria-hidden="true">
-          <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[var(--color-graphite)] bg-[#121216] p-4 shadow-2xl sm:p-6">
-            {/* System Console Top Bar */}
-            <div className="flex items-center justify-between border-b border-[var(--color-graphite)] pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-yellow)]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-banana-gray/60" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-graphite)]" />
-                <span className="ml-2 font-mono text-xs text-[var(--color-gray)]">
-                  silva-software // system-blueprint
+        {/* Wide Interactive Architecture Stage */}
+        <div className="mx-auto mt-14 max-w-5xl">
+          <div className="overflow-hidden rounded-2xl border border-[var(--color-graphite)] bg-[#111115] shadow-2xl">
+            {/* Stage Header + Segmented Layer Switcher */}
+            <div className="flex flex-col gap-4 border-b border-[var(--color-graphite)] bg-[#141419] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <IconShieldBlueprint className="h-6 w-6" />
+                <span className="font-display text-sm font-semibold text-[var(--color-white)]">
+                  Arquitetura Silva Software
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-graphite)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--color-yellow)]">
-                <span className="animate-signal h-1.5 w-1.5 rounded-full bg-[var(--color-yellow)]" />
-                ONLINE
-              </span>
+
+              <div
+                role="tablist"
+                aria-label="Camadas da arquitetura"
+                className="inline-flex flex-wrap gap-1 rounded-xl border border-[var(--color-graphite)] bg-[var(--color-black)] p-1"
+              >
+                {LAYERS.map((layer) => {
+                  const isSelected = layer.id === activeId;
+                  return (
+                    <button
+                      key={layer.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveId(layer.id)}
+                      className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-[background-color,color] duration-150 ease-out ${
+                        isSelected
+                          ? "bg-[var(--color-yellow)] font-bold text-[var(--color-black)]"
+                          : "text-[var(--color-gray)] hover:text-[var(--color-white)]"
+                      }`}
+                    >
+                      {layer.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Architecture Layer Cards + SVG Connection Lines */}
-            <div className="relative mt-5 space-y-4">
-              {/* Layer 1: Interface & Produto */}
-              <div className="rounded-xl border border-[var(--color-graphite)] bg-[#0B0B0D] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-banana-yellow/15 text-[var(--color-yellow)]">
-                      <Layers className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-[var(--color-white)]">
-                        Camada de Interface & Experiência
-                      </p>
-                      <p className="font-mono text-xs text-[var(--color-gray)]">
-                        React • Next.js • React Native • Expo
-                      </p>
-                    </div>
+            {/* Interactive Stage Body */}
+            <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+              <div key={activeLayer.id} className="animate-stage-in lg:col-span-7">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-graphite)] bg-[var(--color-black)] text-[var(--color-white)] sm:h-16 sm:w-16">
+                    <ActiveIcon className="h-9 w-9 sm:h-10 sm:w-10" />
                   </div>
-                  <span className="rounded-md border border-banana-yellow/40 px-2 py-0.5 font-mono text-[11px] text-[var(--color-yellow)]">
-                    UI/UX
-                  </span>
-                </div>
-              </div>
-
-              {/* SVG Circuit Connector 1 -> 2 */}
-              <div className="flex justify-center">
-                <svg width="160" height="24" viewBox="0 0 160 24" fill="none" className="block">
-                  <line
-                    x1="80"
-                    y1="0"
-                    x2="80"
-                    y2="24"
-                    stroke="#FFE135"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 4"
-                  />
-                  <circle cx="80" cy="12" r="3.5" fill="#FFE135" />
-                  <path d="M24 12 H68 M92 12 H136" stroke="#252529" strokeWidth="1.5" />
-                  <circle cx="24" cy="12" r="2.5" fill="#A6A6A6" />
-                  <circle cx="136" cy="12" r="2.5" fill="#A6A6A6" />
-                </svg>
-              </div>
-
-              {/* Layer 2: API & Regras de Negócio */}
-              <div className="rounded-xl border border-banana-yellow/40 bg-[#17171C] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-yellow)] text-[var(--color-black)]">
-                      <Server className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-[var(--color-white)]">
-                        Núcleo de Regras & APIs REST
-                      </p>
-                      <p className="font-mono text-xs text-[var(--color-gray)]">
-                        Node.js • Fastify • PHP • Laravel • Python
-                      </p>
-                    </div>
+                  <div>
+                    <h2 className="font-display text-xl font-bold text-[var(--color-white)] sm:text-2xl">
+                      {activeLayer.title}
+                    </h2>
+                    <p className="text-sm font-medium text-[var(--color-yellow)]">
+                      {activeLayer.stack}
+                    </p>
                   </div>
-                  <span className="rounded-md bg-[var(--color-yellow)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--color-black)]">
-                    200 OK
-                  </span>
                 </div>
-              </div>
 
-              {/* SVG Circuit Connector 2 -> 3 */}
-              <div className="flex justify-center">
-                <svg width="160" height="24" viewBox="0 0 160 24" fill="none" className="block">
-                  <line
-                    x1="80"
-                    y1="0"
-                    x2="80"
-                    y2="24"
-                    stroke="#FFE135"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 4"
-                  />
-                  <circle cx="80" cy="12" r="3.5" fill="#D6B900" />
-                </svg>
-              </div>
-
-              {/* Layer 3: Dados & Segurança */}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[var(--color-graphite)] bg-[#0B0B0D] p-3.5">
-                  <div className="flex items-center gap-2">
-                    <Database className="h-4 w-4 text-[var(--color-yellow)]" />
-                    <span className="font-display text-xs font-semibold text-[var(--color-white)]">
-                      Persistência Relacional
-                    </span>
-                  </div>
-                  <p className="mt-1.5 font-mono text-[11px] text-[var(--color-gray)]">
-                    PostgreSQL • Prisma • Supabase
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[var(--color-graphite)] bg-[#0B0B0D] p-3.5">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[var(--color-yellow)]" />
-                    <span className="font-display text-xs font-semibold text-[var(--color-white)]">
-                      Estrutura & Cloud
-                    </span>
-                  </div>
-                  <p className="mt-1.5 font-mono text-[11px] text-[var(--color-gray)]">
-                    Firebase • Autenticação • RLS
-                  </p>
-                </div>
-              </div>
-
-              {/* Code/Terminal Strip */}
-              <div className="min-w-0 rounded-xl border border-[var(--color-graphite)] bg-[#0B0B0D] px-4 py-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-[var(--color-gray)]">
-                  <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--color-yellow)]" />
-                  <span className="truncate">GET /api/v1/solucoes</span>
-                  <span className="ml-auto shrink-0 text-[var(--color-yellow)]">JSON</span>
-                </div>
-                <p className="mt-1.5 break-all text-[var(--color-white)] sm:break-normal">
-                  {"{ \"foco\": \"negocio\", \"qualidade\": \"sob_medida\" }"}
+                <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[var(--color-gray)]">
+                  {activeLayer.summary}
                 </p>
+
+                <div className="mt-6 flex flex-col gap-2 border-t border-[var(--color-graphite)] pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-[var(--color-white)]">
+                    {activeLayer.endpoint}
+                  </span>
+                  <span className="text-sm text-[var(--color-gray)] sm:text-right">
+                    {activeLayer.output}
+                  </span>
+                </div>
+              </div>
+
+              {/* Architectural Flow Diagram */}
+              <div className="lg:col-span-5" aria-hidden="true">
+                <div className="space-y-3 rounded-xl border border-[var(--color-graphite)] bg-[var(--color-black)] p-4">
+                  {LAYERS.map((layer, index) => {
+                    const Icon = layer.icon;
+                    const isCurrent = layer.id === activeId;
+                    return (
+                      <div key={layer.id}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveId(layer.id)}
+                          tabIndex={-1}
+                          className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-[border-color,background-color] duration-150 ${
+                            isCurrent
+                              ? "border-[var(--color-yellow)] bg-[#16161C]"
+                              : "border-[var(--color-graphite)] bg-[#101014] hover:border-banana-yellow/40"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Icon
+                              className={`h-6 w-6 ${
+                                isCurrent ? "text-[var(--color-white)]" : "text-[var(--color-gray)]"
+                              }`}
+                            />
+                            <span
+                              className={`font-display text-sm font-semibold ${
+                                isCurrent ? "text-[var(--color-white)]" : "text-[var(--color-gray)]"
+                              }`}
+                            >
+                              {layer.label}
+                            </span>
+                          </div>
+                          <span
+                            className={`h-2 w-2 rounded-full ${
+                              isCurrent ? "bg-[var(--color-yellow)]" : "bg-[var(--color-graphite)]"
+                            }`}
+                          />
+                        </button>
+
+                        {index < LAYERS.length - 1 && (
+                          <div className="flex justify-center py-1">
+                            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+                              <line
+                                x1="12"
+                                y1="0"
+                                x2="12"
+                                y2="16"
+                                stroke={isCurrent ? "#FFE135" : "#252529"}
+                                strokeWidth="1.5"
+                                strokeDasharray="3 3"
+                              />
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

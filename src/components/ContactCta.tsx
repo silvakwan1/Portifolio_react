@@ -7,7 +7,6 @@ import {
   Copy,
   Check,
   Send,
-  ArrowUpRight,
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
@@ -154,46 +153,33 @@ export function ContactCta() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left CTA Info */}
           <div className="min-w-0 lg:col-span-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--color-yellow)]">
-              CHAMADA PARA AÇÃO
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--color-white)] sm:text-4xl">
-              TEM UMA IDEIA?{" "}
-              <span className="text-[var(--color-yellow)]">VAMOS TIRÁ-LA DO PAPEL.</span>
+            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-white)] sm:text-4xl">
+              Tem uma ideia?{" "}
+              <span className="text-[var(--color-yellow)]">Vamos tirá-la do papel.</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--color-gray)]">
-              Solicite um orçamento sem compromisso pelo formulário ao lado ou fale diretamente pelo
-              WhatsApp para alinharmos o escopo do seu aplicativo, sistema, consultoria ou site.
+            <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[var(--color-gray)]">
+              Solicite um orçamento sem compromisso pelo formulário ou fale diretamente pelo
+              WhatsApp para alinharmos o escopo do seu projeto.
             </p>
 
-            {/* Primary Action Buttons */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a
-                href="#contact-name"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-yellow)] px-5 py-3.5 text-sm font-bold text-[var(--color-black)] transition-colors hover:bg-[var(--color-yellow-dark)]"
-              >
-                Solicitar Orçamento
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
+            {/* Primary Direct Action */}
+            <div className="mt-7">
               <a
                 href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-banana-yellow/50 bg-[var(--color-black)] px-5 py-3.5 text-sm font-semibold text-[var(--color-white)] transition-colors hover:border-[var(--color-yellow)] hover:text-[var(--color-yellow)]"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-banana-yellow/60 bg-[var(--color-black)] px-5 py-3.5 text-sm font-semibold text-[var(--color-white)] transition-colors duration-150 hover:border-[var(--color-yellow)] hover:text-[var(--color-yellow)]"
               >
                 <MessageSquare className="h-4 w-4 text-[var(--color-yellow)]" aria-hidden="true" />
-                WhatsApp {CONTACT_INFO.whatsappDisplay}
+                Falar no WhatsApp ({CONTACT_INFO.whatsappDisplay})
               </a>
             </div>
 
-            {/* Verified Direct Channels */}
-            <div className="mt-8 space-y-3 rounded-2xl border border-[var(--color-graphite)] bg-[var(--color-black)] p-5">
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-gray)]">
-                Canais diretos
-              </p>
+            {/* Verified Direct Email */}
+            <div className="mt-8 border-t border-[var(--color-graphite)] pt-6">
+              <p className="text-sm font-semibold text-[var(--color-gray)]">E-mail direto</p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-graphite)] bg-[var(--color-black)] px-4 py-3">
                 <div className="flex items-center gap-2.5 overflow-hidden">
                   <Mail
                     className="h-4 w-4 shrink-0 text-[var(--color-yellow)]"
@@ -201,7 +187,7 @@ export function ContactCta() {
                   />
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
-                    className="truncate font-mono text-xs text-[var(--color-white)] hover:text-[var(--color-yellow)] sm:text-sm"
+                    className="truncate text-sm font-medium text-[var(--color-white)] transition-colors duration-150 hover:text-[var(--color-yellow)]"
                   >
                     {CONTACT_INFO.email}
                   </a>
@@ -211,12 +197,12 @@ export function ContactCta() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copiar endereço de e-mail"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-graphite)] bg-[var(--color-black)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--color-white)] transition-colors hover:border-[var(--color-yellow)] hover:text-[var(--color-yellow)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-graphite)] bg-[#141418] px-3 py-1.5 text-sm font-medium text-[var(--color-white)] transition-colors duration-150 hover:border-[var(--color-yellow)] hover:text-[var(--color-yellow)]"
                 >
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-[var(--color-yellow)]" aria-hidden="true" />
-                      E-mail copiado!
+                      Copiado
                     </>
                   ) : (
                     <>
@@ -257,7 +243,7 @@ export function ContactCta() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Seu nome ou empresa"
-                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray focus:border-[var(--color-yellow)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray transition-colors duration-150 focus:border-[var(--color-yellow)]"
                   />
                 </div>
 
@@ -277,7 +263,7 @@ export function ContactCta() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="voce@suaempresa.com"
-                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray focus:border-[var(--color-yellow)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray transition-colors duration-150 focus:border-[var(--color-yellow)]"
                   />
                 </div>
               </div>
@@ -299,7 +285,7 @@ export function ContactCta() {
                     value={phone}
                     onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
                     placeholder="(61) 99999-9999"
-                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray focus:border-[var(--color-yellow)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray transition-colors duration-150 focus:border-[var(--color-yellow)]"
                   />
                 </div>
 
@@ -315,7 +301,7 @@ export function ContactCta() {
                     name="projectType"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] focus:border-[var(--color-yellow)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] transition-colors duration-150 focus:border-[var(--color-yellow)]"
                   >
                     {PROJECT_TYPES.map((type) => (
                       <option
@@ -345,7 +331,7 @@ export function ContactCta() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Explique brevemente o objetivo do projeto, o problema atual e o que você gostaria de construir..."
-                  className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray focus:border-[var(--color-yellow)]"
+                  className="mt-2 w-full rounded-xl border border-[var(--color-graphite)] bg-[#141418] px-4 py-3 text-sm text-[var(--color-white)] placeholder:text-banana-gray transition-colors duration-150 focus:border-[var(--color-yellow)]"
                 />
               </div>
 
@@ -354,7 +340,7 @@ export function ContactCta() {
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-red-400/50 bg-red-950/40 px-4 py-3 text-xs text-red-200 sm:text-sm"
+                    className="flex items-start gap-2.5 rounded-xl border border-red-400/50 bg-red-950/40 px-4 py-3 text-sm text-red-200"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
                     <span>{errorMsg}</span>
@@ -362,7 +348,7 @@ export function ContactCta() {
                 )}
 
                 {savedSuccess && !errorMsg && (
-                  <div className="rounded-xl border border-banana-yellow/50 bg-banana-yellow/10 px-4 py-3.5 text-xs text-[var(--color-white)] sm:text-sm">
+                  <div className="rounded-xl border border-banana-yellow/50 bg-banana-yellow/10 px-4 py-3.5 text-sm text-[var(--color-white)]">
                     <p className="inline-flex items-center gap-2 font-semibold text-[var(--color-yellow)]">
                       <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                       Mensagem enviada com sucesso!
@@ -378,10 +364,10 @@ export function ContactCta() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-yellow)] px-6 py-3.5 text-sm font-bold text-[var(--color-black)] transition-colors hover:bg-[var(--color-yellow-dark)] disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-yellow)] px-6 py-3.5 text-sm font-bold text-[var(--color-black)] transition-colors duration-150 hover:bg-[var(--color-yellow-dark)] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  {submitting ? "Enviando..." : "Enviar Solicitação"}
+                  {submitting ? "Enviando..." : "Enviar solicitação"}
                 </button>
               </div>
             </form>

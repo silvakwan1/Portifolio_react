@@ -1,11 +1,16 @@
-import { Monitor, Smartphone, Server, Database } from "lucide-react";
+import {
+  IconApiCore,
+  IconDataCloud,
+  IconInterface,
+  IconMobileDevice,
+} from "@/components/icons/BrandIcons";
 import { TECH_STACK } from "@/data/stack";
 
-const CATEGORY_ICONS: Record<string, typeof Monitor> = {
-  frontend: Monitor,
-  mobile: Smartphone,
-  backend: Server,
-  "data-infra": Database,
+const CATEGORY_ICONS: Record<string, typeof IconInterface> = {
+  frontend: IconInterface,
+  mobile: IconMobileDevice,
+  backend: IconApiCore,
+  "data-infra": IconDataCloud,
 };
 
 export function TechStack() {
@@ -15,53 +20,50 @@ export function TechStack() {
       className="border-b border-[var(--color-graphite)] bg-[var(--color-black)] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--color-yellow)]">
-            STACK TECNOLÓGICA
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--color-white)] sm:text-4xl">
-            FERRAMENTAS MODERNAS PARA SISTEMAS CONFIÁVEIS.
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="max-w-2xl font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-white)] sm:text-4xl">
+            Ferramentas modernas para sistemas{" "}
+            <span className="text-[var(--color-yellow)]">confiáveis.</span>
           </h2>
-          <p className="mt-4 text-base text-[var(--color-gray)]">
+          <p className="max-w-md text-base leading-relaxed text-[var(--color-gray)]">
             Tecnologias consolidadas em produção para construir interfaces rápidas, aplicativos
-            móveis, back-ends seguros e bancos de dados estruturados.
+            móveis, back-ends seguros e bancos estruturados.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--color-graphite)] bg-[var(--color-graphite)] md:grid-cols-2">
           {TECH_STACK.map((category) => {
-            const Icon = CATEGORY_ICONS[category.id] ?? Monitor;
+            const Icon = CATEGORY_ICONS[category.id] ?? IconInterface;
             return (
               <article
                 key={category.id}
-                className="rounded-2xl border border-[var(--color-graphite)] bg-[#121216] p-6 transition-colors hover:border-banana-yellow/50"
+                className="group bg-[#0E0E12] p-7 transition-colors duration-200 ease-out hover:bg-[#141419] sm:p-8"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-banana-yellow/15 text-[var(--color-yellow)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-[var(--color-white)]">
-                        {category.name}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-[var(--color-gray)] sm:text-sm">
-                        {category.summary}
-                      </p>
-                    </div>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-graphite)] bg-[var(--color-black)] text-[var(--color-white)] transition-colors duration-200 group-hover:border-banana-yellow/60 sm:h-16 sm:w-16">
+                    <Icon className="h-9 w-9 sm:h-10 sm:w-10" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[var(--color-white)]">
+                      {category.name}
+                    </h3>
+                    <p className="mt-1 text-base leading-relaxed text-[var(--color-gray)]">
+                      {category.summary}
+                    </p>
                   </div>
                 </div>
 
-                <ul className="mt-6 flex flex-wrap gap-2.5">
+                <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2.5 border-t border-[var(--color-graphite)] pt-5 sm:grid-cols-3">
                   {category.items.map((tech) => (
-                    <li key={tech}>
-                      <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-graphite)] bg-[#0B0B0D] px-3.5 py-2 font-mono text-xs font-medium text-[var(--color-white)] transition-colors hover:border-banana-yellow/60 sm:text-sm">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-yellow)]"
-                        />
-                        {tech}
-                      </span>
+                    <li
+                      key={tech}
+                      className="flex items-center gap-2.5 text-sm font-medium text-[var(--color-white)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-yellow)]"
+                      />
+                      <span>{tech}</span>
                     </li>
                   ))}
                 </ul>
